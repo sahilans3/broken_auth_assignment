@@ -1,0 +1,42 @@
+LOGIN 
+
+Command:
+curl -X POST http://localhost:3000/auth/login \
+-H "Content-Type: application/json" \
+-d '{"email":"sahil@gmail.com","password":"password123"}'
+
+Output:
+{"loginSessionId":"00932o"}
+
+
+VERIFY OTP
+
+Command:
+curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp \
+-H "Content-Type: application/json" \
+-d '{"loginSessionId":"00932o","otp":"782152"}'
+
+Output:
+{"message":"OTP verified"}
+
+
+TOKEN GENERATION 
+
+Command:
+curl -b cookies.txt -X POST http://localhost:3000/auth/token
+
+Output:
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNhaGlsQGdtYWlsLmNvbSIsImlhdCI6MTc3MDkwMDA1MywiZXhwIjoxNzcwOTAwOTUzfQ.Zf_7sbMuTJ_TLmH0aiSuTxsYK-vjqSTlWvpIGzS0XPU"}
+
+
+PROTECTED ROUTE 
+
+Command:
+curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNhaGlsQGdtYWlsLmNvbSIsImlhdCI6MTc3MDkwMDA1MywiZXhwIjoxNzcwOTAwOTUzfQ.Zf_7sbMuTJ_TLmH0aiSuTxsYK-vjqSTlWvpIGzS0XPU" http://localhost:3000/protected
+
+Output:
+{
+ "message":"Access granted",
+ "user":{"email":"sahil@gmail.com","iat":1770900053,"exp":1770900953},
+ "success_flag":"FLAG-c2FoaWxAZ21haWwuY29tX0NPTVBMRVRFRF9BU1NJR05NRU5U"
+}
